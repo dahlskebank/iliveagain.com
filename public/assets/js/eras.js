@@ -6,9 +6,10 @@ const ERAS = [
     src: "assets/paintings/bronze.jpg",
     mobileSrc: "assets/paintings-mobile/bronze.jpg",
     fallbackBg: "#3a3328",
-    // Push toward the fallen central warrior in the lower half of frame.
+    // Push toward the fallen central warrior — bias toward his head/chest
+    // rather than dead center, since the body lies left-of-center.
     // Mobile: chest-plate of the laid-out warrior (slightly left, near bottom).
-    focusX: 0.5,
+    focusX: 0.45,
     focusY: 0.7,
     mobileFocusX: 0.45,
     mobileFocusY: 0.72,
@@ -22,9 +23,10 @@ const ERAS = [
     src: "assets/paintings/christ.jpg",
     mobileSrc: "assets/paintings-mobile/christ.jpg",
     fallbackBg: "#3a352c",
-    // Push toward Christ on the cross (right of center).
+    // Push toward Christ on the cross — the cross sits well right of
+    // center in the 16:9 crop (around x=0.7).
     // Mobile: cross is left-of-center; push toward Christ's torso.
-    focusX: 0.62,
+    focusX: 0.7,
     focusY: 0.4,
     mobileFocusX: 0.4,
     mobileFocusY: 0.42,
@@ -38,10 +40,11 @@ const ERAS = [
     src: "assets/paintings/viking.jpg",
     mobileSrc: "assets/paintings-mobile/viking.jpg",
     fallbackBg: "#2a2520",
-    // Push toward the burning ship (upper-right).
+    // Push toward the burning ship's flames — they sit mid-height right,
+    // not the upper smoke column.
     // Mobile: burning ship sits center-right, mid-height.
-    focusX: 0.68,
-    focusY: 0.42,
+    focusX: 0.7,
+    focusY: 0.55,
     mobileFocusX: 0.6,
     mobileFocusY: 0.5,
     startScale: 1,
@@ -54,10 +57,11 @@ const ERAS = [
     src: "assets/paintings/crusader.jpg",
     mobileSrc: "assets/paintings-mobile/crusader.jpg",
     fallbackBg: "#2c2820",
-    // Push toward knight + tattered banner (right of center).
+    // Push toward knight + tattered banner — knight sits well right
+    // of center in the 16:9 crop and roughly mid-height.
     // Mobile: knight on horse sits center-right, lower half.
-    focusX: 0.62,
-    focusY: 0.45,
+    focusX: 0.75,
+    focusY: 0.55,
     mobileFocusX: 0.55,
     mobileFocusY: 0.65,
     startScale: 1,
@@ -70,10 +74,10 @@ const ERAS = [
     src: "assets/paintings/inquisition2.jpg",
     mobileSrc: "assets/paintings-mobile/inquisition.jpg",
     fallbackBg: "#3a2a1c",
-    // Push toward the smoking pyres at center-left.
+    // Push toward the glowing embers at the foot of the stakes (lower-left).
     // Mobile: glowing embers at the foot of the leftmost stake, lower-left.
     focusX: 0.4,
-    focusY: 0.6,
+    focusY: 0.65,
     mobileFocusX: 0.3,
     mobileFocusY: 0.7,
     startScale: 1,
@@ -86,10 +90,11 @@ const ERAS = [
     src: "assets/paintings/antietam2.jpg",
     mobileSrc: "assets/paintings-mobile/antietam.jpg",
     fallbackBg: "#2e2820",
-    // Push toward the seated, surviving soldier on the right.
+    // Push tighter on the seated, surviving soldier on the right —
+    // he sits at roughly x=0.82, y=0.72 in the 16:9 crop.
     // Mobile: same survivor, sitting roughly mid-frame.
-    focusX: 0.7,
-    focusY: 0.65,
+    focusX: 0.82,
+    focusY: 0.72,
     mobileFocusX: 0.55,
     mobileFocusY: 0.55,
     startScale: 1,
