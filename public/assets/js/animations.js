@@ -488,7 +488,6 @@ function PlaybackBar({ time, duration, playing, onPlayPause, onReset, onSeek, on
     gap: 12,
     padding: "8px 16px",
     background: "rgba(10, 10, 10, 0.92)",
-    borderTop: "1px solid rgba(184, 169, 138, 0.18)",
     width: "100%",
     maxWidth: 680,
     alignSelf: "center",
