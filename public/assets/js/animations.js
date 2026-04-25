@@ -353,7 +353,7 @@ function Stage({
         flexDirection: "column",
         alignItems: "center",
         background: "#0a0a0a",
-        fontFamily: "Inter, system-ui, sans-serif"
+        fontFamily: "JetBrains Mono, ui-monospace, monospace"
       }
     },
     /* @__PURE__ */ React.createElement("div", { style: {
@@ -413,10 +413,10 @@ function Stage({
           alignItems: "center",
           gap: 10,
           padding: "14px 24px",
-          background: "rgba(255,255,255,0.08)",
-          border: "1px solid rgba(255,255,255,0.25)",
+          background: "rgba(184, 169, 138, 0.10)",
+          border: "1px solid rgba(184, 169, 138, 0.35)",
           borderRadius: 999,
-          color: "rgba(255,255,255,0.85)",
+          color: "rgba(216, 200, 168, 0.85)",
           fontFamily: "JetBrains Mono, ui-monospace, monospace",
           fontSize: 13,
           letterSpacing: "0.18em",
@@ -487,14 +487,14 @@ function PlaybackBar({ time, duration, playing, onPlayPause, onReset, onSeek, on
     alignItems: "center",
     gap: 12,
     padding: "8px 16px",
-    background: "rgba(20,20,20,0.92)",
-    borderTop: "1px solid rgba(255,255,255,0.08)",
+    background: "rgba(10, 10, 10, 0.92)",
+    borderTop: "1px solid rgba(184, 169, 138, 0.18)",
     width: "100%",
     maxWidth: 680,
     alignSelf: "center",
-    borderRadius: 8,
-    color: "#f6f4ef",
-    fontFamily: "Inter, system-ui, sans-serif",
+    borderRadius: 2,
+    color: "#d8c8a8",
+    fontFamily: mono,
     userSelect: "none",
     flexShrink: 0
   } }, /* @__PURE__ */ React.createElement(IconButton, { onClick: onReset, title: "Return to start (0)" }, /* @__PURE__ */ React.createElement("svg", { width: "14", height: "14", viewBox: "0 0 14 14", fill: "none" }, /* @__PURE__ */ React.createElement("path", { d: "M3 2v10M12 2L5 7l7 5V2z", stroke: "currentColor", strokeWidth: "1.5", strokeLinejoin: "round", strokeLinecap: "round" }))), /* @__PURE__ */ React.createElement(IconButton, { onClick: onPlayPause, title: "Play/pause (space)" }, playing ? /* @__PURE__ */ React.createElement("svg", { width: "14", height: "14", viewBox: "0 0 14 14", fill: "none" }, /* @__PURE__ */ React.createElement("rect", { x: "3", y: "2", width: "3", height: "10", fill: "currentColor" }), /* @__PURE__ */ React.createElement("rect", { x: "8", y: "2", width: "3", height: "10", fill: "currentColor" })) : /* @__PURE__ */ React.createElement("svg", { width: "14", height: "14", viewBox: "0 0 14 14", fill: "none" }, /* @__PURE__ */ React.createElement("path", { d: "M3 2l9 5-9 5V2z", fill: "currentColor" }))), /* @__PURE__ */ React.createElement("div", { style: {
@@ -503,7 +503,7 @@ function PlaybackBar({ time, duration, playing, onPlayPause, onReset, onSeek, on
     fontVariantNumeric: "tabular-nums",
     width: 64,
     textAlign: "right",
-    color: "#f6f4ef"
+    color: "#d8c8a8"
   } }, fmt(time)), /* @__PURE__ */ React.createElement(
     "div",
     {
@@ -525,7 +525,7 @@ function PlaybackBar({ time, duration, playing, onPlayPause, onReset, onSeek, on
       left: 0,
       right: 0,
       height: 4,
-      background: "rgba(255,255,255,0.12)",
+      background: "rgba(184, 169, 138, 0.18)",
       borderRadius: 2
     } }),
     /* @__PURE__ */ React.createElement("div", { style: {
@@ -533,7 +533,7 @@ function PlaybackBar({ time, duration, playing, onPlayPause, onReset, onSeek, on
       left: 0,
       width: `${pct}%`,
       height: 4,
-      background: "oklch(72% 0.12 250)",
+      background: "rgba(184, 169, 138, 0.7)",
       borderRadius: 2
     } }),
     /* @__PURE__ */ React.createElement("div", { style: {
@@ -544,7 +544,7 @@ function PlaybackBar({ time, duration, playing, onPlayPause, onReset, onSeek, on
       height: 12,
       marginLeft: -6,
       marginTop: -6,
-      background: "#fff",
+      background: "#d8c8a8",
       borderRadius: 6,
       boxShadow: "0 2px 4px rgba(0,0,0,0.4)"
     } })
@@ -554,7 +554,7 @@ function PlaybackBar({ time, duration, playing, onPlayPause, onReset, onSeek, on
     fontVariantNumeric: "tabular-nums",
     width: 64,
     textAlign: "left",
-    color: "rgba(246,244,239,0.55)"
+    color: "rgba(184, 169, 138, 0.55)"
   } }, fmt(duration)));
 }
 function IconButton({ children, onClick, title }) {
@@ -572,13 +572,13 @@ function IconButton({ children, onClick, title }) {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: hover ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.04)",
-        border: "1px solid rgba(255,255,255,0.1)",
-        borderRadius: 6,
-        color: "#f6f4ef",
+        background: hover ? "rgba(184, 169, 138, 0.18)" : "rgba(184, 169, 138, 0.06)",
+        border: "1px solid rgba(184, 169, 138, 0.18)",
+        borderRadius: 2,
+        color: hover ? "#fff" : "#d8c8a8",
         cursor: "pointer",
         padding: 0,
-        transition: "background 120ms"
+        transition: "background 120ms, color 120ms"
       }
     },
     children
