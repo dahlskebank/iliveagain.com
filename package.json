@@ -1,0 +1,14 @@
+{
+  "name": "iliveagain.com",
+  "version": "1.0.0",
+  "private": true,
+  "license": "WTFPL",
+  "description": "An ominous teaser for a film that will never exist.",
+  "scripts": {
+    "build": "esbuild src/*.jsx --outdir=public/assets/js --jsx=transform --target=es2018 --log-level=warning",
+    "watch": "esbuild src/*.jsx --outdir=public/assets/js --jsx=transform --target=es2018 --log-level=warning --watch"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  }
+}

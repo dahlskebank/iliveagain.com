@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//e/www/dev/__boilerplate/**)",
+      "Bash(xargs head *)",
+      "PowerShell(Copy-Item -Path \"e:\\\\www\\\\dev\\\\iliveagain.com\\\\_handoff\\\\project\\\\paintings\" -Destination \"e:\\\\www\\\\dev\\\\iliveagain.com\\\\\" -Recurse -Force; \\(Get-ChildItem \"e:\\\\www\\\\dev\\\\iliveagain.com\\\\paintings\"\\).Count)",
+      "PowerShell(Copy-Item -Path \"e:\\\\www\\\\dev\\\\iliveagain.com\\\\_handoff\\\\project\\\\paintings-mobile\" -Destination \"e:\\\\www\\\\dev\\\\iliveagain.com\\\\\" -Recurse -Force; \\(Get-ChildItem \"e:\\\\www\\\\dev\\\\iliveagain.com\\\\paintings-mobile\"\\).Count)",
+      "Read(//e/vlaragon/etc/apache2/sites-enabled/**)"
+    ],
+    "additionalDirectories": [
+      "e:\\www\\dev\\iliveagain.com\\_handoff\\project"
+    ]
+  }
+}

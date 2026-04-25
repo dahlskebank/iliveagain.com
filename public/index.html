@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+		<!-- ========================================================
+     HEAD META  (translated from __boilerplate head-meta.njk)
+     Edit these strings to retitle the site / rewrite the description.
+     OG image must be 1200x630 jpg at the path below.
+     ======================================================== -->
+		<title>I Live Again</title>
+		<meta name="description" content="When there's nothing left dying for, what will you live for?" />
+		<meta name="author" content="Daniel Dahl" />
+		<meta name="robots" content="index, follow" />
+
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="I Live Again" />
+		<meta property="og:locale" content="en_US" />
+		<meta property="og:url" content="https://iliveagain.com/" />
+		<meta property="og:title" content="I Live Again" />
+		<meta property="og:description" content="When there's nothing left dying for, what will you live for?" />
+		<meta property="og:image" content="https://iliveagain.com/assets/img/og-image.jpg" />
+		<meta property="og:image:type" content="image/jpeg" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="I Live Again" />
+
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="I Live Again" />
+		<meta name="twitter:description" content="When there's nothing left dying for, what will you live for?" />
+		<meta name="twitter:image" content="https://iliveagain.com/assets/img/og-image.jpg" />
+
+		<meta name="theme-color" content="#000000" />
+
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "WebSite",
+				"name": "i live... again",
+				"url": "https://iliveagain.com/",
+				"description": "When there's nothing left dying for, what will you live for?",
+				"mainEntity": {
+					"@type": "VisualArtwork",
+					"name": "i live again",
+					"artform": "Title sequence",
+					"artMedium": "Digital",
+					"creator": {
+						"@type": "Person",
+						"name": "Daniel Dahl"
+					}
+				}
+			}
+		</script>
+
+		<!-- ========================================================
+     HEAD ASSETS  (translated from __boilerplate head-assets.njk)
+     ======================================================== -->
+		<link rel="canonical" href="https://iliveagain.com/" />
+
+		<link rel="icon" type="image/png" href="/assets/img/favicon-96x96.png" sizes="96x96" />
+		<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+		<link rel="shortcut icon" href="/favicon.ico" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png" />
+		<meta name="apple-mobile-web-app-title" content="I Live Again" />
+		<link rel="manifest" href="/site.webmanifest" />
+
+		<!-- Preload critical first-paint assets:
+		     · the first era painting (viewport-conditional via media — only the
+		       desktop OR mobile crop fetches, not both)
+		     · the mushroom-hold video (5MB, kicks in 92s into the sequence —
+		       the early hint avoids stutter on slower connections) -->
+		<link
+			rel="preload"
+			as="image"
+			href="/assets/paintings/bronze.jpg"
+			media="(min-width: 768px) and (orientation: landscape)"
+		/>
+		<link
+			rel="preload"
+			as="image"
+			href="/assets/paintings-mobile/bronze.jpg"
+			media="(max-width: 767px), (orientation: portrait)"
+		/>
+		<link rel="preload" as="video" href="/assets/video/nuclear.mp4" type="video/mp4" />
+
+		<link rel="preconnect" href="https://cdn.jsdelivr.net" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+		<!-- Bootstrap Icons (used in footer: bi-c-circle, bi-activity, bi-dot, bi-slash). -->
+		<link
+			rel="stylesheet"
+			href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+			integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+"
+			crossorigin="anonymous"
+		/>
+
+		<!-- Cinema fonts. Weights match what the cinema sequence + chrome use:
+		       · Cinzel 500 (credits h3), 600 (credits h2 + mobile bold title),
+		         800 (desktop BoldTitle).
+		       · EB Garamond 400 + 400 italic (credits modal body + ExhaustedTitle).
+		       · JetBrains Mono 400 (footer/scene/eras body) + 700 (.fw-bold link). -->
+		<link
+			href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;800&family=EB+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@400;700&display=swap"
+			rel="stylesheet"
+		/>
+
+		<link rel="stylesheet" href="/assets/css/site.css" />
+
+		<!-- Google Analytics. Set gaId to your G-XXXXXXXXXX measurement ID; leave empty to disable. -->
+		<script>
+			window.SITE = {
+				gaId: "G-5QKBWV2LLZ",
+			};
+			if (window.SITE.gaId) {
+				var s = document.createElement("script");
+				s.async = true;
+				s.src = "https://www.googletagmanager.com/gtag/js?id=" + window.SITE.gaId;
+				document.head.appendChild(s);
+				window.dataLayer = window.dataLayer || [];
+				function gtag() {
+					dataLayer.push(arguments);
+				}
+				window.gtag = gtag;
+				gtag("js", new Date());
+				gtag("config", window.SITE.gaId);
+			}
+		</script>
+	</head>
+
+	<body data-screen-label="I Live Again">
+		<div class="cinema">
+			<div id="root"></div>
+		</div>
+
+		<footer class="site-footer" role="contentinfo">
+			<p class="mb-0">
+				<a href="https://dfault.it" target="_blank" rel="noopener" title="D-FAULT PENDING" class="fw-bold"
+					>D-FAULT PENDING</a
+				><br />
+				<span class="copy-long">Copyright</span>
+				<i class="bi bi-c-circle"></i>
+				2026 <i class="bi bi-activity"></i> 2026
+				<i class="bi bi-dot"></i>
+				<a href="https://iliveagain.com" title="I Live Again">I Live Again</a>
+				<i class="bi bi-dot"></i>
+				v1.0.1
+				<i class="bi bi-dot"></i>
+				<button type="button" class="link-btn" id="credits-open">Credits</button>
+				<br />
+				<a href="https://dahlskebank.com" target="_blank" rel="noopener" title="Dahlske Bank">Powered by dB</a>
+				<i class="bi bi-slash"></i>
+				<a href="https://danieldahl.com" target="_blank" rel="noopener" title="Daniel Dahl">Fueled by dD</a>
+				<i class="bi bi-slash"></i>
+				<a href="https://dxd.no" target="_blank" rel="noopener" title="deus ex Dahl">Pinnacle of dxD</a>
+			</p>
+		</footer>
+
+		<dialog id="credits-modal" class="credits-modal">
+			<form method="dialog" class="credits-close-form">
+				<button type="submit" aria-label="Close" class="credits-close">&times;</button>
+			</form>
+			<h2>Credits</h2>
+			<section>
+				<h3>Imagery</h3>
+				<p>
+					All paintings and nuclear footage generated by
+					<a href="https://grok.com/imagine" target="_blank" rel="noopener">Grok Imagine</a>, from prompts
+					written by <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>.
+				</p>
+			</section>
+			<section>
+				<h3>Music</h3>
+				<p>
+					&ldquo;Cylinder Five&rdquo; &mdash;
+					<a href="https://chriszabriskie.com" target="_blank" rel="noopener">Chris Zabriskie</a> (Creative
+					Commons).
+				</p>
+			</section>
+			<section>
+				<h3>Type</h3>
+				<p>Cinzel, EB Garamond, JetBrains Mono &mdash; Google Fonts (Open Font License).</p>
+			</section>
+			<section>
+				<h3>Direction &amp; Site</h3>
+				<p>Daniel Dahl.</p>
+			</section>
+		</dialog>
+
+		<!-- React UMD (development build kept for now — useful local errors;
+		     swap to react.production.min.js once everything is verified). -->
+		<script
+			src="https://unpkg.com/react@18.3.1/umd/react.development.js"
+			integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L"
+			crossorigin="anonymous"
+		></script>
+		<script
+			src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"
+			integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm"
+			crossorigin="anonymous"
+		></script>
+
+		<!-- Pre-compiled scene engine. JSX sources live in ../src/, esbuild
+		     emits these .js files via `npm run build` (or `npm run watch`). -->
+		<script src="/assets/js/animations.js"></script>
+		<script src="/assets/js/tweaks-panel.js"></script>
+		<script src="/assets/js/palettes.js"></script>
+		<script src="/assets/js/eras.js"></script>
+		<script src="/assets/js/title.js"></script>
+		<script src="/assets/js/scene.js"></script>
+		<script src="/assets/js/audio.js"></script>
+		<script src="/assets/js/splash-gate.js"></script>
+
+		<!-- Mount: viewport-detect picks app.js (desktop, 16:9) or app-mobile.js (mobile, 9:16). -->
+		<script>
+			(function () {
+				var isMobile =
+					window.matchMedia("(orientation: portrait)").matches ||
+					window.matchMedia("(max-width: 767px)").matches;
+				var s = document.createElement("script");
+				s.src = isMobile ? "/assets/js/app-mobile.js" : "/assets/js/app.js";
+				document.body.appendChild(s);
+			})();
+		</script>
+
+		<!-- Credits modal wiring (HTML5 <dialog>; backdrop + Esc close natively). -->
+		<script>
+			(function () {
+				var modal = document.getElementById("credits-modal");
+				var open = document.getElementById("credits-open");
+				if (!modal || !open) return;
+				open.addEventListener("click", function () {
+					if (typeof modal.showModal === "function") modal.showModal();
+					else modal.setAttribute("open", "");
+				});
+				modal.addEventListener("click", function (e) {
+					if (e.target === modal) modal.close();
+				});
+			})();
+		</script>
+	</body>
+</html>
