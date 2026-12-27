@@ -49,28 +49,36 @@ function AudioSync({
     a.muted = muted;
   }, [effectiveVolume, muted]);
 
-  // Play/pause in lockstep with Stage. Falls back to first user gesture if
-  // the browser refuses autoplay (iOS Safari, Chrome MEI). Listener is bound
-  // at most once per mount so repeated pause/play doesn't stack handlers.
-  const gestureBoundRef = React.useRef(false);
+  // Play/pause in lockstep with Stage. If the browser refuses to start sound
+  // (NotAllowedError), try again on the visitor's next click or key press.
+  // Other errors are ignored: a quick pause also rejects play() (AbortError),
+  // and that must not start the music later. React runs the cleanup when the
+  // film pauses, so a paused film never has a listener waiting.
   React.useEffect(() => {
     const a = audioRef.current;
     if (!a) return;
-    if (playing) {
-      a.play().catch(() => {
-        if (gestureBoundRef.current) return;
-        gestureBoundRef.current = true;
-        const onGesture = () => {
-          a.play().catch(() => {});
-          window.removeEventListener('pointerdown', onGesture);
-          window.removeEventListener('keydown', onGesture);
-        };
-        window.addEventListener('pointerdown', onGesture, { once: true });
-        window.addEventListener('keydown', onGesture, { once: true });
-      });
-    } else {
+    if (!playing) {
       a.pause();
+      return;
     }
+    let active = true;
+    const stopWaiting = () => {
+      window.removeEventListener('pointerdown', start);
+      window.removeEventListener('keydown', start);
+    };
+    const start = () => {
+      stopWaiting();
+      a.play().catch((err) => {
+        if (!active || err.name !== 'NotAllowedError') return;
+        window.addEventListener('pointerdown', start);
+        window.addEventListener('keydown', start);
+      });
+    };
+    start();
+    return () => {
+      active = false;
+      stopWaiting();
+    };
   }, [playing]);
 
   // Sync currentTime when scrubbing or when the Stage timeline loops back to

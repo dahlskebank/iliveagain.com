@@ -417,7 +417,8 @@ function Stage({
       if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
       if (e.code === 'Space') {
         e.preventDefault();
-        setPlaying(p => !p);
+        // Holding the key down repeats it; only the first press counts.
+        if (!e.repeat) setPlaying(p => !p);
       } else if (e.code === 'ArrowLeft') {
         setTime(t => clamp(t - (e.shiftKey ? 1 : 0.1), 0, duration));
       } else if (e.code === 'ArrowRight') {

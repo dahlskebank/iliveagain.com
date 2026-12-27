@@ -103,6 +103,7 @@ function Prologue({ palette, mobile = false }) {
 // Then we hard-cut out (handled by the next sprite).
 function MushroomHold({ palette, mobile = false }) {
 	const { localTime, duration, visible } = useSprite();
+	const { playing } = useTimeline();
 	const t = clamp(localTime / duration, 0, 1);
 
 	const PHASE_RISE = 0.18;
@@ -127,6 +128,9 @@ function MushroomHold({ palette, mobile = false }) {
 	// Video element — kept mounted from t=0 (keepMounted on the Sprite) so
 	// the decoder is warm by the time we hit t=92.5. While not visible we
 	// pause and pin to frame 0; on entry we play and sync to localTime.
+	// play() comes before the duration check on purpose: with Data Saver on,
+	// Chrome ignores preload="auto", so play() is what starts the download.
+	// Until then there is no duration to sync against.
 	const videoRef = React.useRef(null);
 	React.useEffect(() => {
 		const v = videoRef.current;
@@ -138,14 +142,15 @@ function MushroomHold({ palette, mobile = false }) {
 			}
 			return;
 		}
+		if (playing && v.paused) v.play().catch(() => {});
+		if (!playing && !v.paused) v.pause();
 		if (!v.duration || isNaN(v.duration)) return;
 		const target = Math.min(localTime, v.duration - 0.05);
 		const drift = Math.abs(v.currentTime - target);
 		if (drift > 0.25) {
 			try { v.currentTime = target; } catch (_) {}
 		}
-		if (v.paused) v.play().catch(() => {});
-	}, [localTime, visible]);
+	}, [localTime, visible, playing]);
 
 	// When not visible (sprite kept mounted only to warm the video decoder),
 	// drop the solid-black background and the layout transform so the

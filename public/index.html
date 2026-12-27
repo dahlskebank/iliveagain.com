@@ -24,7 +24,11 @@
 		<meta property="og:site_name" content="I Live Again" />
 		<meta property="og:locale" content="en_US" />
 		<meta property="og:url" content="https://iliveagain.com/" />
-		<meta property="og:title" content="I Live Again" />
+		<!-- og:title must differ from og:site_name, or Telegram drops the title. -->
+		<meta
+			property="og:title"
+			content="I Live Again – When there's nothing left dying for, what will you live for?"
+		/>
 		<meta
 			property="og:description"
 			content="When there's nothing left dying for, what will you live for?"
@@ -39,7 +43,10 @@
 		<meta property="og:image:alt" content="I Live Again" />
 
 		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:title" content="I Live Again" />
+		<meta
+			name="twitter:title"
+			content="I Live Again – When there's nothing left dying for, what will you live for?"
+		/>
 		<meta
 			name="twitter:description"
 			content="When there's nothing left dying for, what will you live for?"
@@ -63,11 +70,7 @@
 					"@type": "VisualArtwork",
 					"name": "i live again",
 					"artform": "Title sequence",
-					"artMedium": "Digital",
-					"creator": {
-						"@type": "Person",
-						"name": "Daniel Dahl"
-					}
+					"artMedium": "Digital"
 				}
 			}
 		</script>
@@ -98,17 +101,10 @@
 		     because these assets aren't consumed within the browser's
 		     ~3-second preload-use window (the first painting renders at
 		     t=6s, the mushroom video at t=92.5s). prefetch also dodges
-		     Firefox's lack of support for preload as=video. -->
-		<link
-			rel="prefetch"
-			href="/assets/paintings/i-live-again_bronze.jpg"
-			media="(min-width: 768px) and (orientation: landscape)"
-		/>
-		<link
-			rel="prefetch"
-			href="/assets/paintings-mobile/i-live-again_bronze-mobile.jpg"
-			media="(max-width: 767px), (orientation: portrait)"
-		/>
+		     Firefox's lack of support for preload as=video.
+		     The first painting is prefetched by the mount script at the
+		     bottom of the page: Chrome ignores `media` on prefetch links,
+		     so two links here would download both crops. -->
 		<link rel="prefetch" href="/assets/video/i-live-again_nuclear.mp4" />
 
 		<link rel="preconnect" href="https://cdn.jsdelivr.net" />
@@ -133,7 +129,7 @@
 			rel="stylesheet"
 		/>
 
-		<link rel="stylesheet" href="/assets/css/site.css?v=v1.0.4" />
+		<link rel="stylesheet" href="/assets/css/site.css?v=v1.0.5" />
 
 		<!-- Google Analytics. Set gaId to your G-XXXXXXXXXX measurement ID; leave empty to disable. -->
 		<script>
@@ -193,7 +189,7 @@
 					title="When there's nothing left dying for, what will you live for?"
 					>I Live Again</a
 				>
-				v1.0.4
+				v1.0.5
 				<br />
 				<a
 					href="https://dahlskebank.com"
@@ -292,13 +288,13 @@
 
 		<!-- Pre-compiled scene engine. JSX sources live in ../src/, esbuild
 		     emits these .js files via `npm run build` (or `npm run watch`). -->
-		<script src="/assets/js/animations.js?v=v1.0.4"></script>
-		<script src="/assets/js/palettes.js?v=v1.0.4"></script>
-		<script src="/assets/js/eras.js?v=v1.0.4"></script>
-		<script src="/assets/js/title.js?v=v1.0.4"></script>
-		<script src="/assets/js/scene.js?v=v1.0.4"></script>
-		<script src="/assets/js/audio.js?v=v1.0.4"></script>
-		<script src="/assets/js/splash-gate.js?v=v1.0.4"></script>
+		<script src="/assets/js/animations.js?v=v1.0.5"></script>
+		<script src="/assets/js/palettes.js?v=v1.0.5"></script>
+		<script src="/assets/js/eras.js?v=v1.0.5"></script>
+		<script src="/assets/js/title.js?v=v1.0.5"></script>
+		<script src="/assets/js/scene.js?v=v1.0.5"></script>
+		<script src="/assets/js/audio.js?v=v1.0.5"></script>
+		<script src="/assets/js/splash-gate.js?v=v1.0.5"></script>
 
 		<!-- Mount: viewport-detect picks app.js (desktop, 16:9) or app-mobile.js (mobile, 9:16). -->
 		<script>
@@ -308,9 +304,17 @@
 					window.matchMedia("(max-width: 767px)").matches;
 				var s = document.createElement("script");
 				s.src = isMobile
-					? "/assets/js/app-mobile.js?v=v1.0.4"
-					: "/assets/js/app.js?v=v1.0.4";
+					? "/assets/js/app-mobile.js?v=v1.0.5"
+					: "/assets/js/app.js?v=v1.0.5";
 				document.body.appendChild(s);
+
+				// Fetch the first painting early, only the crop this screen uses.
+				var p = document.createElement("link");
+				p.rel = "prefetch";
+				p.href = isMobile
+					? "/assets/paintings-mobile/i-live-again_bronze-mobile.jpg"
+					: "/assets/paintings/i-live-again_bronze.jpg";
+				document.head.appendChild(p);
 			})();
 		</script>
 

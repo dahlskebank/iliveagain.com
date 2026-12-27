@@ -33,10 +33,12 @@ FileETag None
 
 # --- www → non-www --------------------------------------------------
 # The canonical is https://iliveagain.com/ (no www). Mirror that here.
+# The target is written out instead of taken from the Host header, which
+# the visitor controls: that would be an open redirect.
 <IfModule mod_rewrite.c>
 	RewriteEngine On
-	RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
-	RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+	RewriteCond %{HTTP_HOST} ^www\. [NC]
+	RewriteRule ^ https://iliveagain.com%{REQUEST_URI} [R=301,L]
 </IfModule>
 
 # --- Clean URLs: strip index.html -----------------------------------
@@ -53,19 +55,25 @@ FileETag None
 	RewriteRule .* - [F]
 </IfModule>
 
-# --- Block query string injection attempts --------------------------
-<IfModule mod_rewrite.c>
-	RewriteEngine On
-	RewriteBase /
-	RewriteCond %{QUERY_STRING} (\"|%22).*(<|>|%3) [NC,OR]
-	RewriteCond %{QUERY_STRING} (javascript:).*(\;) [NC,OR]
-	RewriteCond %{QUERY_STRING} (<|%3C).*script.*(>|%3) [NC,OR]
-	RewriteCond %{QUERY_STRING} (\;|'|\"|%22).*(union|select|insert|drop|update|md5|benchmark) [NC,OR]
-	RewriteCond %{QUERY_STRING} (base64_encode|localhost) [NC,OR]
-	RewriteCond %{QUERY_STRING} (boot\.ini|etc/passwd) [NC,OR]
-	RewriteCond %{QUERY_STRING} (GLOBALS|REQUEST)(=|\[|%) [NC]
-	RewriteRule .* - [F]
-</IfModule>
+# --- Query string injection filter: OFF (static site) ---------------
+# Nothing here reads the query string, so these rules guarded nothing,
+# but they answered harmless links with a 403, for example
+#   ?utm_campaign=Request%20a%20quote   ("REQUEST" followed by %)
+#   ?url=http://localhost:3000          ("localhost" anywhere)
+# and a link that gets a 403 also loses its preview card. Same choice as
+# in the boilerplate. Uncomment the block if the site ever gets PHP.
+#<IfModule mod_rewrite.c>
+#	RewriteEngine On
+#	RewriteBase /
+#	RewriteCond %{QUERY_STRING} (\"|%22).*(<|>|%3) [NC,OR]
+#	RewriteCond %{QUERY_STRING} (javascript:).*(\;) [NC,OR]
+#	RewriteCond %{QUERY_STRING} (<|%3C).*script.*(>|%3) [NC,OR]
+#	RewriteCond %{QUERY_STRING} (\;|'|\"|%22).*(union|select|insert|drop|update|md5|benchmark) [NC,OR]
+#	RewriteCond %{QUERY_STRING} (base64_encode|localhost) [NC,OR]
+#	RewriteCond %{QUERY_STRING} (boot\.ini|etc/passwd) [NC,OR]
+#	RewriteCond %{QUERY_STRING} (GLOBALS|REQUEST)(=|\[|%) [NC]
+#	RewriteRule .* - [F]
+#</IfModule>
 
 # --- Block suspicious file extensions -------------------------------
 <IfModule mod_alias.c>

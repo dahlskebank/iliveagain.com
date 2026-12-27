@@ -13,6 +13,10 @@ function SplashGate({ onStart }) {
   const onKeyDown = (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
+      // onStart() mounts Stage right away, while this same key press is still
+      // on its way up to `window`. Stage listens there and would read the
+      // Space as "pause", so stop the event here.
+      e.stopPropagation();
       onStart();
     }
   };
