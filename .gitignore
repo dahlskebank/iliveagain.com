@@ -8,3 +8,10 @@ Thumbs.db
 *.swp
 *.swo
 .vscode/
+
+# Scratch and backups, never committed
+/_temp/
+
+# The song is Chris Zabriskie's, not ours, so it stays out of the public repo.
+# The site needs it at public/assets/audio/chrisza-briskie-cylinder-five.mp3
+*.mp3
