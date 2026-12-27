@@ -18,7 +18,7 @@ Engine: React 18 (UMD), esbuild (JSX → JS)
 /* SITE */
 
 Last update: 2026-12-27
-Version:     v1.0.5
+Version:     v1.0.6
 Language:    English
 Standards:   HTML5, CSS3, JavaScript (ES2018)
 License:     WTFPL
