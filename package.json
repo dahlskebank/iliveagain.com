@@ -1,6 +1,6 @@
 {
 	"name": "iliveagain.com",
-	"version": "v1.0.6",
+	"version": "v1.0.7",
 	"private": true,
 	"license": "WTFPL",
 	"description": "An ominous teaser for a film that will never exist.",
@@ -8,7 +8,8 @@
 		"build": "esbuild src/*.jsx --outdir=public/assets/js --jsx=transform --target=es2018 --minify --log-level=warning",
 		"watch": "esbuild src/*.jsx --outdir=public/assets/js --jsx=transform --target=es2018 --log-level=warning --watch",
 		"deploy": "npm run build && ./deploy.sh public",
-		"deploy:batch": "node scripts/deploy-batch.mjs public"
+		"deploy:batch": "node scripts/deploy-batch.mjs public",
+		"check:upload": "node scripts/check-upload.mjs public"
 	},
 	"devDependencies": {
 		"esbuild": "^0.24.0"
