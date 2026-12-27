@@ -9,6 +9,16 @@ Thumbs.db
 *.swo
 .vscode/
 
+# Server login for deploys, never committed
+.env
+.env.*
+!.env.example
+
+# Deploy leftovers
+.deploy.lock
+deploy.batch
+*.log
+
 # Scratch and backups, never committed
 /_temp/
 

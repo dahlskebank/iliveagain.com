@@ -6,7 +6,9 @@
 	"description": "An ominous teaser for a film that will never exist.",
 	"scripts": {
 		"build": "esbuild src/*.jsx --outdir=public/assets/js --jsx=transform --target=es2018 --minify --log-level=warning",
-		"watch": "esbuild src/*.jsx --outdir=public/assets/js --jsx=transform --target=es2018 --log-level=warning --watch"
+		"watch": "esbuild src/*.jsx --outdir=public/assets/js --jsx=transform --target=es2018 --log-level=warning --watch",
+		"deploy": "npm run build && ./deploy.sh public",
+		"deploy:batch": "node scripts/deploy-batch.mjs public"
 	},
 	"devDependencies": {
 		"esbuild": "^0.24.0"
