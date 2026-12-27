@@ -1,0 +1,33 @@
+/* TEAM */
+
+Direction & Site: Daniel Dahl
+Site: https://iliveagain.com
+Network: https://dfault.it
+Contact: dahlskebank [at] gmail.com
+From: Norway
+
+/* CREDITS */
+
+Imagery: Grok Imagine (xAI), prompted by Claude (Anthropic)
+Music: "Cylinder Five" — Chris Zabriskie (Creative Commons)
+       https://chriszabriskie.com
+Type:  Cinzel · EB Garamond · JetBrains Mono — Google Fonts (OFL)
+Icons: Bootstrap Icons — bootstrap-icons (MIT)
+Engine: React 18 (UMD), esbuild (JSX → JS)
+
+/* PAINTINGS — public domain via Wikimedia Commons */
+
+Christ        — Mantegna,    Crucifixion,                    1457–59
+Viking        — Dicksee,     Funeral of a Viking,            1893
+Crusader      — Vasnetsov,   Knight at the Crossroads,       1882
+Inquisition   — Berruguete,  Saint Dominic Presiding…,       c. 1495
+Antietam      — Thulstrup,   Battle of Antietam,             1887
+Eastern Front — Vereshchagin, The Apotheosis of War,         1871
+
+/* SITE */
+
+Last update: 2026-04-25
+Version:     v1.0.4
+Language:    English
+Standards:   HTML5, CSS3, JavaScript (ES2018)
+License:     WTFPL

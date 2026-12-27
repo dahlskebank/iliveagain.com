@@ -102,7 +102,7 @@ function Prologue({ palette, mobile = false }) {
 //                 Almost-imperceptible drift + grain.  No void, no shake.
 // Then we hard-cut out (handled by the next sprite).
 function MushroomHold({ palette, mobile = false }) {
-	const { localTime, duration } = useSprite();
+	const { localTime, duration, visible } = useSprite();
 	const t = clamp(localTime / duration, 0, 1);
 
 	const PHASE_RISE = 0.18;
@@ -117,46 +117,66 @@ function MushroomHold({ palette, mobile = false }) {
 	const driftPhase = t < PHASE_RISE ? 0 : (t - PHASE_RISE) / (1 - PHASE_RISE);
 	// Image is centered + cropped to fit the 16:9 frame. Only a sliver of
 	// overscan is needed to hide edge mismatch — 5% on the baseline.
-	const mushroomShift = mushroomRise * 4 + driftPhase * 3;
+	const RISE_TRAVEL_PX = 4;
+	const DRIFT_TRAVEL_PX = 3;
+	const mushroomShift = mushroomRise * RISE_TRAVEL_PX + driftPhase * DRIFT_TRAVEL_PX;
 	const mushroomScale = 1.05 + mushroomRise * 0.015 + driftPhase * 0.01;
 
-	// Tiny camera tremor only during rise — settles to dead still.
-	const tremorAmt = (1 - riseT) * 0; // no tremor; stays utterly still
-	const _unused = tremorAmt;
+	// Camera tremor disabled — read as stutter, not tremor.
 
-	// Video element — keep it synced to sprite localTime so scrubbing works.
+	// Video element — kept mounted from t=0 (keepMounted on the Sprite) so
+	// the decoder is warm by the time we hit t=92.5. While not visible we
+	// pause and pin to frame 0; on entry we play and sync to localTime.
 	const videoRef = React.useRef(null);
 	React.useEffect(() => {
 		const v = videoRef.current;
-		if (!v || !v.duration || isNaN(v.duration)) return;
+		if (!v) return;
+		if (!visible) {
+			if (!v.paused) v.pause();
+			if (v.duration && !isNaN(v.duration) && v.currentTime > 0.05) {
+				try { v.currentTime = 0; } catch (_) {}
+			}
+			return;
+		}
+		if (!v.duration || isNaN(v.duration)) return;
 		const target = Math.min(localTime, v.duration - 0.05);
 		const drift = Math.abs(v.currentTime - target);
 		if (drift > 0.25) {
-			try {
-				v.currentTime = target;
-			} catch (_) {}
+			try { v.currentTime = target; } catch (_) {}
 		}
-		// Make sure it's playing while in-sprite
 		if (v.paused) v.play().catch(() => {});
-	}, [localTime]);
+	}, [localTime, visible]);
 
+	// When not visible (sprite kept mounted only to warm the video decoder),
+	// drop the solid-black background and the layout transform so the
+	// element doesn't paint over the era paintings underneath. The <video>
+	// itself stays in the DOM via opacity:0.
 	return (
-		<div style={{ position: "absolute", inset: 0, overflow: "hidden", background: "#000" }}>
+		<div
+			style={{
+				position: "absolute",
+				inset: 0,
+				overflow: "hidden",
+				background: visible ? "#000" : "transparent",
+				pointerEvents: visible ? "auto" : "none",
+			}}
+		>
 			<div
 				style={{
 					position: "absolute",
 					inset: 0,
-					opacity: mushroomOpacity,
-					transform: `translateY(${-mushroomShift}px) scale(${mushroomScale})`,
+					opacity: visible ? mushroomOpacity : 0,
+					transform: visible ? `translateY(${-mushroomShift}px) scale(${mushroomScale})` : "none",
 					transformOrigin: "50% 70%",
 					overflow: "hidden",
 				}}
 			>
 				<video
 					ref={videoRef}
-					src="assets/video/nuclear.mp4"
-					autoPlay
+					src="assets/video/i-live-again_nuclear.mp4"
+					poster="assets/video/i-live-again_nuclear-poster.jpg"
 					playsInline
+					muted
 					preload="auto"
 					style={{
 						position: "absolute",
@@ -264,8 +284,10 @@ function ILiveAgain({ palette, intensity, whiteDecay = DEFAULT_WHITE_DECAY, mobi
 				<NevadaLabel palette={palette} mobile={mobile} />
 			</Sprite>
 
-			{/* MUSHROOM. Rises, then sits. 16 seconds. Uncomfortable. */}
-			<Sprite start={MUSHROOM_START} end={WHITE_START}>
+			{/* MUSHROOM. Rises, then sits. 16 seconds. Uncomfortable.
+			    keepMounted so the <video> element exists from t=0 and the
+			    browser warms its decoder long before the sprite enters. */}
+			<Sprite start={MUSHROOM_START} end={WHITE_START} keepMounted>
 				<MushroomHold palette={palette} mobile={mobile} />
 			</Sprite>
 

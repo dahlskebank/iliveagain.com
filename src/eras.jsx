@@ -6,8 +6,9 @@ const ERAS = [
 		id: "bronze",
 		// No label, no caption: beyond time, before man started counting time.
 		caption: "I should have died here.",
-		src: "assets/paintings/bronze.jpg",
-		mobileSrc: "assets/paintings-mobile/bronze.jpg",
+		alt: "Aftermath of an ancient siege: armoured warriors lie scattered on a dusty plain before a stone-walled city, beached longships smoking on the shore.",
+		src: "assets/paintings/i-live-again_bronze.jpg",
+		mobileSrc: "assets/paintings-mobile/i-live-again_bronze-mobile.jpg",
 		fallbackBg: "#3a3328",
 		// Push toward the fallen central warrior — bias toward his head/chest
 		// rather than dead center, since the body lies left-of-center.
@@ -23,8 +24,9 @@ const ERAS = [
 		id: "christ",
 		label: "Judea, c. 33",
 		caption: "I should have died here.",
-		src: "assets/paintings/christ.jpg",
-		mobileSrc: "assets/paintings-mobile/christ.jpg",
+		alt: "Crucifixion at dusk: a bloodied figure hangs from a cross on a barren hilltop, golden sky behind, walled city in the valley below.",
+		src: "assets/paintings/i-live-again_christ.jpg",
+		mobileSrc: "assets/paintings-mobile/i-live-again_christ-mobile.jpg",
 		fallbackBg: "#3a352c",
 		// Push toward Christ on the cross — the cross sits well right of
 		// center in the 16:9 crop (around x=0.7).
@@ -40,8 +42,9 @@ const ERAS = [
 		id: "viking",
 		label: "North Sea, c. 870",
 		caption: "I should have died here.",
-		src: "assets/paintings/viking.jpg",
-		mobileSrc: "assets/paintings-mobile/viking.jpg",
+		alt: "A burning Viking longship adrift at twilight, dragon-headed prow lit by flame, mourners watching from a rocky shore.",
+		src: "assets/paintings/i-live-again_viking.jpg",
+		mobileSrc: "assets/paintings-mobile/i-live-again_viking-mobile.jpg",
 		fallbackBg: "#2a2520",
 		// Push toward the burning ship's flames — they sit mid-height right,
 		// not the upper smoke column.
@@ -57,8 +60,9 @@ const ERAS = [
 		id: "crusader",
 		label: "Levant, 1192",
 		caption: "I should have died here.",
-		src: "assets/paintings/crusader.jpg",
-		mobileSrc: "assets/paintings-mobile/crusader.jpg",
+		alt: "A weary knight on horseback halts in a desolate desert beside a tattered red banner; an animal skull, swords and bones strewn at his horse's hooves.",
+		src: "assets/paintings/i-live-again_crusader.jpg",
+		mobileSrc: "assets/paintings-mobile/i-live-again_crusader-mobile.jpg",
 		fallbackBg: "#2c2820",
 		// Push toward knight + tattered banner — knight sits well right
 		// of center in the 16:9 crop and roughly mid-height.
@@ -74,8 +78,9 @@ const ERAS = [
 		id: "inquisition",
 		label: "Castile, 1495",
 		caption: "I should have died here.",
-		src: "assets/paintings/inquisition2.jpg",
-		mobileSrc: "assets/paintings-mobile/inquisition.jpg",
+		alt: "A village square at dusk: three blackened execution stakes smoulder in glowing embers while hooded clergy and onlookers stand at the edges, a Gothic cathedral facade beyond.",
+		src: "assets/paintings/i-live-again_inquisition.jpg",
+		mobileSrc: "assets/paintings-mobile/i-live-again_inquisition-mobile.jpg",
 		fallbackBg: "#3a2a1c",
 		// Push toward the glowing embers at the foot of the stakes (lower-left).
 		// Mobile: glowing embers at the foot of the leftmost stake, lower-left.
@@ -90,8 +95,9 @@ const ERAS = [
 		id: "antietam",
 		label: "Maryland, 1862",
 		caption: "I should have died here.",
-		src: "assets/paintings/antietam2.jpg",
-		mobileSrc: "assets/paintings-mobile/antietam.jpg",
+		alt: "A Civil War battlefield at dawn: dead Union and Confederate soldiers strewn along a split-rail fence, crows wheeling overhead; on the right, one survivor sits upright, staring out.",
+		src: "assets/paintings/i-live-again_antietam.jpg",
+		mobileSrc: "assets/paintings-mobile/i-live-again_antietam-mobile.jpg",
 		fallbackBg: "#2e2820",
 		// Push tighter on the seated, surviving soldier on the right —
 		// he sits at roughly x=0.82, y=0.72 in the 16:9 crop.
@@ -107,6 +113,7 @@ const ERAS = [
 		id: "easternfront",
 		label: "Stalingrad, 1943",
 		caption: "I should have died here.",
+		alt: "A bombed-out city in winter: snow falls over ruined apartment blocks beside a frozen river; a half-buried helmet and a body wrapped in red cloth in the foreground, a lone figure standing among the rubble.",
 		src: "assets/paintings/i-live-again_stalingrad.jpg",
 		mobileSrc: "assets/paintings-mobile/i-live-again_stalingrad-mobile.jpg",
 		fallbackBg: "#2a261c",
@@ -172,7 +179,7 @@ function PaintingScene({ era, fadeIn = 1.6, fadeOut = 1.6, palette, intensity = 
 			/>
 			<img
 				src={src}
-				alt=""
+				alt={era.alt || ""}
 				style={{
 					position: "absolute",
 					left: "50%",
@@ -260,10 +267,12 @@ function EraCaption({ era, fadeIn = 1.5, fadeOut = 1.0, palette, mobile = false 
 		>
 			<div
 				style={{
-					width: 36,
-					height: 1,
+					// Hairline: 36×1 desktop, 72×2 mobile (twice the desktop width
+					// so it reads next to the chunkier 28px mobile caption font).
+					width: mobile ? 72 : 36,
+					height: mobile ? 2 : 1,
 					background: palette ? palette.captionColor : "#d6cfc1",
-					marginBottom: 14,
+					marginBottom: mobile ? 22 : 14,
 					opacity: 0.7,
 				}}
 			/>

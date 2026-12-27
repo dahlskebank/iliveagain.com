@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1, viewport-fit=cover"
+		/>
+		<title>404 | I Live Again</title>
+		<meta
+			name="description"
+			content="This page does not exist. Neither does mine."
+		/>
+		<meta name="robots" content="noindex, follow" />
+		<meta name="theme-color" content="#0a0908" />
+		<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+		<link rel="shortcut icon" href="/favicon.ico" />
+		<link
+			href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap"
+			rel="stylesheet"
+		/>
+		<style>
+			html,
+			body {
+				margin: 0;
+				padding: 0;
+				background: #000;
+				color: #d6cfc1;
+				font-family: "JetBrains Mono", ui-monospace, monospace;
+			}
+			body {
+				position: relative;
+				min-height: 100vh;
+				min-height: 100svh;
+				overflow: hidden;
+			}
+
+			/* Layered cinema treatment, mirroring PaintingScene in src/eras.jsx:
+			   bg (graded image) → overlay (multiply tint) → vignette → grain.
+			   All inset:0 absolute layers; caption sits on top via z-index. */
+			.bg,
+			.overlay,
+			.vignette,
+			.grain {
+				position: absolute;
+				inset: 0;
+				pointer-events: none;
+			}
+
+			.bg {
+				background-image: url("/assets/img/404.jpg");
+				background-size: cover;
+				background-position: center center;
+				background-repeat: no-repeat;
+				/* Bone palette grade filter — palettes.jsx, PALETTES.bone.gradeFilter */
+				filter: saturate(0.35) contrast(1.05) brightness(0.92) sepia(0.08);
+			}
+			.overlay {
+				background: rgba(40, 38, 34, 0.18);
+				mix-blend-mode: multiply;
+			}
+			.vignette {
+				background: radial-gradient(
+					ellipse at center,
+					transparent 40%,
+					rgba(0, 0, 0, 0.55) 100%
+				);
+			}
+			.grain {
+				background: url("data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><filter id=%22n%22><feTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%222%22 seed=%225%22/><feColorMatrix values=%220 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.18 0%22/></filter><rect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/></svg>");
+				opacity: 0.4;
+				mix-blend-mode: overlay;
+			}
+
+			/* Mobile: contain keeps the painting whole with black bars top/bottom —
+			   cover was reflowing every time iOS hid/showed the address bar. */
+			@media (max-width: 767px), (orientation: portrait) {
+				.bg {
+					background-image: url("/assets/img/404-mobile.jpg");
+					background-size: cover;
+				}
+			}
+
+			/* Era-style caption, bottom-left. Mirrors EraCaption in src/eras.jsx —
+			   JetBrains Mono, 0.18em letter-spacing, uppercase, #d6cfc1, with a
+			   36×1 desktop / 72×2 mobile horizontal hairline above the text. */
+			.caption {
+				position: absolute;
+				z-index: 10;
+				left: 80px;
+				bottom: 80px;
+				margin: 0;
+				font-size: 18px;
+				letter-spacing: 0.18em;
+				line-height: 1.55;
+				text-transform: uppercase;
+				white-space: nowrap;
+				color: #d6cfc1;
+				text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
+			}
+			.caption .rule {
+				display: block;
+				width: 36px;
+				height: 1px;
+				background: #d6cfc1;
+				margin-bottom: 14px;
+				opacity: 0.7;
+			}
+			@media (max-width: 767px), (orientation: portrait) {
+				.caption {
+					left: 28px;
+					right: 28px;
+					bottom: 96px;
+					font-size: 14px;
+					white-space: normal;
+				}
+				.caption .rule {
+					width: 72px;
+					height: 2px;
+					margin-bottom: 22px;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<div class="bg" aria-hidden="true"></div>
+		<div class="overlay" aria-hidden="true"></div>
+		<div class="vignette" aria-hidden="true"></div>
+		<div class="grain" aria-hidden="true"></div>
+		<p class="caption">
+			<span class="rule" aria-hidden="true"></span>
+			404 — This page does not exist. Neither does mine.
+		</p>
+	</body>
+</html>

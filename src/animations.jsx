@@ -84,6 +84,7 @@ const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 // with optional easing per segment (single fn or array of fns).
 function interpolate(input, output, ease = Easing.linear) {
   return (t) => {
+    if (!Number.isFinite(t)) return output[0];
     if (t <= input[0]) return output[0];
     if (t >= input[input.length - 1]) return output[output.length - 1];
     for (let i = 0; i < input.length - 1; i++) {
@@ -431,10 +432,9 @@ function Stage({
 
   const displayTime = hoverTime != null ? hoverTime : time;
 
-  const ctxValue = React.useMemo(
-    () => ({ time: displayTime, duration, playing, setTime, setPlaying }),
-    [displayTime, duration, playing]
-  );
+  // No memo: displayTime changes every RAF tick so the value identity would
+  // be new every frame anyway. Plain literal is honest about that.
+  const ctxValue = { time: displayTime, duration, playing, setTime, setPlaying };
 
   return (
     <div

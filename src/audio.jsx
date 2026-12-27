@@ -49,13 +49,17 @@ function AudioSync({
     a.muted = muted;
   }, [effectiveVolume, muted]);
 
-  // Try to autoplay; fall back to first user gesture
+  // Play/pause in lockstep with Stage. Falls back to first user gesture if
+  // the browser refuses autoplay (iOS Safari, Chrome MEI). Listener is bound
+  // at most once per mount so repeated pause/play doesn't stack handlers.
+  const gestureBoundRef = React.useRef(false);
   React.useEffect(() => {
     const a = audioRef.current;
     if (!a) return;
-    const tryPlay = () => {
-      if (!playing) return;
+    if (playing) {
       a.play().catch(() => {
+        if (gestureBoundRef.current) return;
+        gestureBoundRef.current = true;
         const onGesture = () => {
           a.play().catch(() => {});
           window.removeEventListener('pointerdown', onGesture);
@@ -64,30 +68,26 @@ function AudioSync({
         window.addEventListener('pointerdown', onGesture, { once: true });
         window.addEventListener('keydown', onGesture, { once: true });
       });
-    };
-    tryPlay();
-  }, [playing]);
-
-  // Pause/play in lockstep with Stage
-  React.useEffect(() => {
-    const a = audioRef.current;
-    if (!a) return;
-    if (playing) {
-      a.play().catch(() => {});
     } else {
       a.pause();
     }
   }, [playing]);
 
-  // Sync currentTime when scrubbing.
+  // Sync currentTime when scrubbing or when the Stage timeline loops back to
+  // start. The drift check alone is unreliable on loop wrap because <audio
+  // loop> advances independently — so we explicitly detect time decreasing
+  // and force a re-seek.
+  const prevTimeRef = React.useRef(0);
   React.useEffect(() => {
     const a = audioRef.current;
     if (!a || !a.duration) return;
     const target = time % a.duration;
+    const wrapped = time < prevTimeRef.current - 1;
     const drift = Math.abs(a.currentTime - target);
-    if (drift > 0.35) {
+    if (wrapped || drift > 0.35) {
       try { a.currentTime = target; } catch (_) {}
     }
+    prevTimeRef.current = time;
   }, [time]);
 
   return null;

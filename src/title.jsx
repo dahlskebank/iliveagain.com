@@ -98,8 +98,9 @@ function ExhaustedTitle({ palette, mobile = false }) {
     ? 1 - Easing.easeInCubic(clamp((localTime - exitStart) / fadeOut, 0, 1))
     : 1;
 
-  // Subtle drift downward — the line is sinking under its own weight
-  const drift = Math.min(localTime, duration) * 1.2;
+  // Subtle drift downward — the line is sinking under its own weight.
+  // Cap at 6s so the sink stops partway through and the line settles.
+  const drift = Math.min(localTime, 6) * 1.2;
 
   const lineColor = palette.titleColor;
 

@@ -4,6 +4,22 @@
    this file only handles the chrome that sits beside it.
    ============================================================ */
 
+/* Visually-hidden utility for the semantic <h1> at top of <body>.
+   The cinema title is React-rendered text-as-image, not a heading,
+   so an sr-only h1 carries the document outline for screen readers
+   and Lighthouse SEO without affecting layout. */
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
 /* The prototype's index.html locked html/body to overflow:hidden
    (full-bleed cinema). We allow vertical scroll so the footer is
    reachable below the fold. */
@@ -75,11 +91,13 @@ body {
 }
 
 /* Cinema wrapper — fills the viewport on first paint, then the user
-   can scroll down to reveal the footer. */
+   can scroll down to reveal the footer. 100svh (small viewport height)
+   is the visible area assuming browser chrome is shown, so the cinema
+   never overflows below the iOS address bar. */
 .cinema {
 	position: relative;
 	width: 100%;
-	height: 100vh;
+	height: 100svh;
 	background: #000;
 	overflow: hidden;
 }
@@ -111,11 +129,15 @@ body {
 	text-decoration: none;
 	transition: color 0.15s ease;
 }
+@media (max-width: 992px) {
+	.site-footer a.ddbranding {
+		letter-spacing: -0.5px;
+	}
+}
 .site-footer a:hover {
 	color: #fff;
 }
 .site-footer .fw-bold {
-	font-weight: 700;
 	letter-spacing: 0.05em;
 }
 

@@ -10,9 +10,19 @@
 // for everyone instead of "works on the dev machine, silent on launch".
 
 function SplashGate({ onStart }) {
+  const onKeyDown = (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onStart();
+    }
+  };
   return (
     <div
       onClick={onStart}
+      onKeyDown={onKeyDown}
+      role="button"
+      tabIndex={0}
+      aria-label="Tap to begin"
       style={{
         position: 'absolute', inset: 0,
         background: '#000',

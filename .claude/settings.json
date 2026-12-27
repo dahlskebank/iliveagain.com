@@ -1,14 +1,19 @@
 {
-  "permissions": {
-    "allow": [
-      "Read(//e/www/dev/__boilerplate/**)",
-      "Bash(xargs head *)",
-      "PowerShell(Copy-Item -Path \"e:\\\\www\\\\dev\\\\iliveagain.com\\\\_handoff\\\\project\\\\paintings\" -Destination \"e:\\\\www\\\\dev\\\\iliveagain.com\\\\\" -Recurse -Force; \\(Get-ChildItem \"e:\\\\www\\\\dev\\\\iliveagain.com\\\\paintings\"\\).Count)",
-      "PowerShell(Copy-Item -Path \"e:\\\\www\\\\dev\\\\iliveagain.com\\\\_handoff\\\\project\\\\paintings-mobile\" -Destination \"e:\\\\www\\\\dev\\\\iliveagain.com\\\\\" -Recurse -Force; \\(Get-ChildItem \"e:\\\\www\\\\dev\\\\iliveagain.com\\\\paintings-mobile\"\\).Count)",
-      "Read(//e/vlaragon/etc/apache2/sites-enabled/**)"
-    ],
-    "additionalDirectories": [
-      "e:\\www\\dev\\iliveagain.com\\_handoff\\project"
-    ]
-  }
+	"permissions": {
+		"allow": [
+			"Read(//e/www/dev/__boilerplate/**)",
+			"Bash(xargs head *)",
+			"PowerShell(Copy-Item -Path \"e:\\\\www\\\\dev\\\\iliveagain.com\\\\_handoff\\\\project\\\\paintings\" -Destination \"e:\\\\www\\\\dev\\\\iliveagain.com\\\\\" -Recurse -Force; \\(Get-ChildItem \"e:\\\\www\\\\dev\\\\iliveagain.com\\\\paintings\"\\).Count)",
+			"PowerShell(Copy-Item -Path \"e:\\\\www\\\\dev\\\\iliveagain.com\\\\_handoff\\\\project\\\\paintings-mobile\" -Destination \"e:\\\\www\\\\dev\\\\iliveagain.com\\\\\" -Recurse -Force; \\(Get-ChildItem \"e:\\\\www\\\\dev\\\\iliveagain.com\\\\paintings-mobile\"\\).Count)",
+			"Read(//e/vlaragon/etc/apache2/sites-enabled/**)",
+			"Bash(ffmpeg -version)",
+			"Bash(curl -sL https://unpkg.com/react@18.3.1/umd/react.production.min.js -o /tmp/react.prod.js)",
+			"Bash(curl -sL https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js -o /tmp/react-dom.prod.js)",
+			"Bash(openssl dgst *)",
+			"Bash(openssl base64 *)",
+			"Bash(ffmpeg -y -i public/assets/video/nuclear.mp4 -ss 00:00:00 -frames:v 1 -q:v 3 public/assets/video/nuclear-poster.jpg)",
+			"Bash(npm run *)"
+		],
+		"additionalDirectories": ["e:\\www\\dev\\iliveagain.com\\_handoff\\project"]
+	}
 }
